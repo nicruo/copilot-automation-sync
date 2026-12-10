@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 320 240" role="img" aria-labelledby="title">
   <title id="title">CAaC logo: a terminal chevron followed by a blue ribbon hourglass</title>
-  <path d="m52 66 62 54-62 54" fill="none" stroke="#14171d" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <path id="chevron" d="m52 66 62 54-62 54"/>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#chevron" stroke="#bfc9d7" stroke-width="33"/>
+    <use href="#chevron" stroke="#14171d" stroke-width="25"/>
+  </g>
   <path d="M228 91c19-16 37-31 37-43 0-9-7-14-16-14h-78c-10 0-17 6-17 15 0 18 27 38 57 63s54 46 54 64c0 9-7 15-17 15h-78c-10 0-17-6-17-15 0-13 17-28 37-45" transform="translate(0 7)" fill="none" stroke="#063bff" stroke-width="22" stroke-linejoin="round"/>
 </svg>

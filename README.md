@@ -1,12 +1,8 @@
 # CAaC: Copilot Automation as Code
 
-<p align="center">
-  <img src="assets/caac-logo.png" alt="CAaC terminal and hourglass logo" width="360">
-</p>
+![CAaC terminal and hourglass logo](assets/caac-logo.png)
 
-<p align="center">
-  <a href="assets/caac-logo.svg">SVG source</a>
-</p>
+[SVG source](assets/caac-logo.svg)
 
 Manage shared GitHub Copilot cloud automations from YAML. Review changes in Git, validate offline, then explicitly apply them. CAaC does not run automations.
 
