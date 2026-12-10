@@ -1,0 +1,38 @@
+name: CAaC
+description: Validate or synchronize Copilot cloud automation manifests
+inputs:
+  command:
+    description: validate, plan, drift, or apply
+    required: true
+  token:
+    description: GitHub App installation token (not required for validate)
+    required: false
+  repository:
+    description: Target OWNER/REPO
+    default: ${{ github.repository }}
+  directory:
+    description: Manifest directory in the consumer checkout
+    default: .github/copilot-automations
+  state-branch:
+    description: Dedicated state branch
+    default: caac-state
+runs:
+  using: composite
+  steps:
+    - name: Install CAaC
+      shell: bash
+      run: npm ci --omit=dev --ignore-scripts --prefix "$GITHUB_ACTION_PATH"
+    - name: Run CAaC
+      shell: bash
+      env:
+        CAAC_COMMAND: ${{ inputs.command }}
+        CAAC_DIRECTORY: ${{ inputs.directory }}
+        CAAC_REPOSITORY: ${{ inputs.repository }}
+        CAAC_STATE_BRANCH: ${{ inputs.state-branch }}
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        case "$CAAC_COMMAND" in
+          validate) node "$GITHUB_ACTION_PATH/bin/caac.js" validate --dir "$CAAC_DIRECTORY" ;;
+          plan|drift|apply) node "$GITHUB_ACTION_PATH/bin/caac.js" "$CAAC_COMMAND" --dir "$CAAC_DIRECTORY" --repository "$CAAC_REPOSITORY" --state-branch "$CAAC_STATE_BRANCH" ;;
+          *) echo "Unsupported CAaC command" >&2; exit 1 ;;
+        esac

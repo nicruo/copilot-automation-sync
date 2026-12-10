@@ -1,0 +1,10 @@
+{
+  "name": "copilot-automation-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "caac": "bin/caac.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "yaml": "2.8.1" }
+}
