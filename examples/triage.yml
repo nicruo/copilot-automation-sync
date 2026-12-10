@@ -1,0 +1,16 @@
+apiVersion: caac.github.com/v1
+key: issue-triage
+spec:
+  name: Issue triage
+  enabled: false
+  require_actor_write_permission: true
+  prompt: |
+    Review the new issue and suggest a concise triage summary.
+  tools:
+    - github/get_file_contents
+    - github/issue_read
+  triggers:
+    issue_opened:
+      query: "is:open"
+      write_scope: trigger
+      allow_copilot_triggers: false
