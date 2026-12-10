@@ -262,3 +262,15 @@ test('composite action actually invokes offline CLI', async () => {
     assert.match(result.stdout, /Validated 1 manifest/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('starter workflow keeps App credentials on protected manual apply only', async () => {
+  const workflow = YAML.parse(await readFile('examples/consumer-workflow.yml', 'utf8'));
+  const { validate, apply: applyJob } = workflow.jobs;
+  assert.equal(validate.if, "github.event_name == 'pull_request'");
+  assert.ok(validate.steps.every(step => !JSON.stringify(step).includes('secrets.')));
+  assert.equal(applyJob.if, "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'");
+  assert.equal(applyJob.environment, 'caac-trusted');
+  assert.equal(applyJob.concurrency['cancel-in-progress'], false);
+  assert.equal(applyJob.steps.at(-1).with.command, 'apply');
+  assert.ok(applyJob.steps.some(step => step.with?.['private-key'] === '${{ secrets.CAAC_APP_PRIVATE_KEY }}'));
+});

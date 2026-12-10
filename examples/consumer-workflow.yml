@@ -1,14 +1,8 @@
-# Copy to the consumer's .github/workflows/ only after replacing action refs
-# with reviewed full commit SHAs and configuring the protected environment.
+# Replace action refs with reviewed full commit SHAs before copying this file.
 name: Copilot automation configuration
 on:
   pull_request:
   workflow_dispatch:
-    inputs:
-      operation:
-        type: choice
-        required: true
-        options: [plan, drift, apply]
 permissions:
   contents: read
 jobs:
@@ -22,7 +16,7 @@ jobs:
       - uses: nicruo/copilot-automation-sync@REPLACE_WITH_REVIEWED_COMMIT_SHA
         with:
           command: validate
-  synchronize:
+  apply:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: caac-trusted
@@ -33,20 +27,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      # Use separate installations: the read app must not have write permissions.
       - uses: actions/create-github-app-token@v3
-        if: inputs.operation != 'apply'
-        id: read-app
+        id: app
         with:
-          client-id: ${{ vars.CAAC_READ_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CAAC_READ_APP_PRIVATE_KEY }}
-      - uses: actions/create-github-app-token@v3
-        if: inputs.operation == 'apply'
-        id: write-app
-        with:
-          client-id: ${{ vars.CAAC_WRITE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CAAC_WRITE_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.CAAC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CAAC_APP_PRIVATE_KEY }}
       - uses: nicruo/copilot-automation-sync@REPLACE_WITH_REVIEWED_COMMIT_SHA
         with:
-          command: ${{ inputs.operation }}
-          token: ${{ steps.read-app.outputs.token || steps.write-app.outputs.token }}
+          command: apply
+          token: ${{ steps.app.outputs.token }}
